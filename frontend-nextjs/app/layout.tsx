@@ -1,36 +1,30 @@
-import { GeistSans } from "geist/font/sans";
-import { Organization, WithContext } from "schema-dts";
-import {
-    Inter,
-    Baloo_2,
-    Comic_Neue,
-    Quicksand,
-    Fredoka,
-    Lora,
-    Inter_Tight,
-    Borel,
-    Silkscreen,
-} from "next/font/google";
-import "./globals.css";
-import { createClient } from "@/utils/supabase/server";
-import { Toaster } from "@/components/ui/toaster";
-import { Analytics } from "@vercel/analytics/react";
-import Footer from "./components/Footer";
-import { fetchGithubStars } from "./actions";
 import { Metadata, Viewport } from "next";
+import Script from "next/script";
 import NextTopLoader from "nextjs-toploader";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import { Organization, WithContext } from "schema-dts";
+import {
+    Baloo_2,
+    Borel,
+    Comic_Neue,
+    Fredoka,
+    Inter,
+    Inter_Tight,
+    Lora,
+    Quicksand,
+    Silkscreen,
+} from "next/font/google";
 import { Karla } from "next/font/google";
+
+import "./globals.css";
+
+import { Toaster } from "@/components/ui/toaster";
 import { nvg8FontVariables } from "./(marketing)/fonts";
 
 const karla = Karla({
     subsets: ["latin"],
     variable: "--font-karla",
 });
-
-import Script from "next/script";
-import { Navbar } from "./components/Nav/Navbar";
-import { getUserById } from "@/db/users";
 
 const inter = Inter({
     subsets: ["latin"],
@@ -163,31 +157,13 @@ const jsonLd: WithContext<Organization> = {
     ],
 };
 
-export default async function RootLayout({
+export default function RootLayout({
     children,
 }: {
     children: React.ReactNode;
 }) {
-    const supabase = createClient();
-
-    const { stars } = await fetchGithubStars("akdeb/ElatoAI");
-
-    const {
-        data: { user },
-    } = await supabase.auth.getUser();
-
-    let dbUser: IUser | undefined;
-    if (user) {
-        dbUser = await getUserById(supabase, user.id);
-    }
-
-
     return (
-        <html
-            lang="en"
-            className={`${GeistSans.className} h-full ${fonts}`}
-            suppressHydrationWarning
-        >
+        <html lang="en" className={`h-full ${fonts}`} suppressHydrationWarning>
             <head>
                 <link rel="canonical" href="https://nvg8.io" />
                 <Script
@@ -198,25 +174,12 @@ export default async function RootLayout({
                     }}
                 />
             </head>
-            <body className="flex flex-col min-h-screen bg-nvg8-surface">
-                <NextTopLoader showSpinner={false} color="#facc15" />
-
-                {/* <ThemeProvider
-                    attribute="class"
-                    defaultTheme="system"
-                    enableSystem
-                    disableTransitionOnChange
-                > */}
-                <main className="flex-grow mx-auto w-full flex flex-col">
-                    <Navbar user={dbUser ?? null} stars={stars} />
-                    {children}
-                    <Footer />
-                </main>
-                {/* <Analytics /> */}
+            <body className="min-h-screen bg-nvg8-surface">
+                <NextTopLoader showSpinner={false} color="#ff6d38" />
+                {children}
                 <Toaster />
-                {/* </ThemeProvider> */}
+                <GoogleAnalytics gaId="G-EG39G2DQ9L" />
             </body>
-            <GoogleAnalytics gaId="G-CR07NVH6CN" />
         </html>
     );
 }

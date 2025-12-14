@@ -100,9 +100,29 @@
     }
 
     html {
+        font-size: 2.6666666667vw;
+        font-synthesis: none;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
         text-rendering: geometricPrecision;
+    }
+
+    @media only screen and (min-width: 450px) {
+        html {
+            font-size: 12px;
+        }
+    }
+
+    @media only screen and (min-width: 769px) {
+        html {
+            font-size: 0.625vw;
+        }
+    }
+
+    @media only screen and (min-width: 1920px) {
+        html {
+            font-size: 12px;
+        }
     }
 
     * {
@@ -111,6 +131,19 @@
 
     body {
         @apply bg-cl-cream text-cl-black font-aeonik;
+        font-size: 1.4rem;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        line-height: 1.2;
+        overflow-x: hidden;
+        overscroll-behavior: none;
+        touch-action: pan-y;
+    }
+
+    @media only screen and (min-width: 769px) {
+        body {
+            font-size: 1.8rem;
+        }
     }
 
     h1,
@@ -268,4 +301,18 @@
 
 .text-stroke-2 {
     -webkit-text-stroke-width: 1px;
+}
+
+::-webkit-scrollbar {
+    background: transparent;
+    width: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--cl-orange);
+    border-radius: 8px;
+}
+
+::-webkit-scrollbar-track {
+    border-radius: 8px;
 }
