@@ -1,209 +1,297 @@
-import Link from "next/link"
-import { ChevronRight, Zap, Star, Home } from "lucide-react"
-import { Button } from "@/components/ui/button"
-import { DEVICE_COST, SUBSCRIPTION_COST } from "@/lib/data";
-import { createClient } from "@/utils/supabase/server"
-import { getAllPersonalities } from "@/db/personalities"
-import { CharacterShowcase } from "./components/LandingPage/CharacterShowcase";
-import { CreateCharacterShowcase } from "./components/LandingPage/CreateCharacterShowcase";
-import ProductsSection from "./components/LandingPage/ProductsSection";
 import Image from "next/image";
-import { fetchGithubStars } from "./actions";
-import YoutubeDemo from "./components/LandingPage/YoutubeDemo";
-import { PricingSection } from "./components/LandingPage/PricingSection";
+import Link from "next/link";
 
-export default async function LandingPage() {
-  const supabase = createClient();
-  const { stars = 0 } = await fetchGithubStars("akdeb/ElatoAI");
+const navLinks = [
+    { label: "Data Quest", href: "https://dataquest.nvg8.io/" },
+    { label: "Docs", href: "https://docs.nvg8.io/" },
+    { label: "Blog", href: "https://paragraph.xyz/@navigate" },
+    { label: "Discord", href: "https://discord.com/invite/nvg8" },
+];
 
-  const allPersonalities = await getAllPersonalities(supabase);
-  const adultPersonalities = allPersonalities.filter((personality) => !personality.is_story && !personality.is_child_voice);
-  return (
-    <div className="flex min-h-screen flex-col bg-[#FCFAFF]">
-      <main className="flex-1">
-        {/* Hero Section */}
-        <section className="w-full py-12 md:py-20">
-          <div className="container px-4 md:px-6 max-w-screen-lg mx-auto">
-            <div className="grid gap-6 lg:grid-cols-1 lg:gap-12 items-center">
-              <div className="flex flex-col items-center justify-center space-y-4">
-                <h1 className="text-5xl text-center md:text-6xl font-bold tracking-tight text-purple-900" style={{ lineHeight: '1.2' }}>
-               
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-600 to-pink-500">
-                  Realtime, Conversational AI
-                  </span>{" "} on ESP32 with Arduino and Edge Functions
-                </h1>
-
-                <p className="text-xl text-gray-600 text-center max-w-[600px]">
-                  Attach your <span className="font-silkscreen mx-1">Elato</span> device to any toy or plushie and watch them become AI characters you can talk
-                  to!
-                </p>
-                <div className="flex items-center space-x-2 justify-center text-amber-500 my-2">
-        {[...Array(5)].map((_, i) => (
-          <Star key={i} className="fill-amber-500" />
-        ))}
-        <span className="ml-2 text-gray-700">200+ Happy Customers</span>
-      </div>
-
-
-                <div className="flex flex-col gap-4  sm:gap-8 pt-4">
-                  <div className="flex flex-col sm:flex-row gap-3">
-                    <Link href={"https://elatoai.com/products"}>
-                      <Button
-                        size="lg"
-                        className="w-full sm:w-auto flex-row items-center gap-2 bg-gradient-to-r from-purple-600 to-pink-500 text-white border-0 text-lg h-14"
-                      >
-                        <span>Get Elato Now</span>
-                        <ChevronRight className="ml-2 h-5 w-5" />
-                      </Button>
+export default function HomePage() {
+    return (
+        <div className="min-h-screen">
+            <header className="sticky top-0 z-50 px-4 pt-4">
+                <div className="mx-auto flex w-full max-w-[1200px] items-center justify-between rounded-[999px] border border-cl-white/10 bg-[#232323] px-6 py-4 text-cl-white">
+                    <Link
+                        href="/"
+                        className="font-grotesk text-[2.2rem] font-black leading-none tracking-[-0.04em]"
+                        aria-label="NVG8"
+                    >
+                        NVG8
                     </Link>
-                    
-                    <Link href="/home">
-                      <Button
-                        size="lg"
-                        variant="outline"
-                        className="w-full sm:w-auto flex-row items-center gap-2 border-purple-600 text-purple-600 hover:bg-purple-50 text-lg h-14"
-                      >
-                        <span>See Characters</span>
-                        <Home className="ml-2 h-5 w-5" />
-                      </Button>
-                    </Link>
-                  </div>
-                  
-                  <div className="flex flex-col items-center justify-center space-y-2">
-                    <p className="text-gray-700 text-sm">If you like this project, please star it on GitHub!</p>
-                    <a href="https://github.com/akdeb/ElatoAI" target="_blank" rel="noopener noreferrer" 
-                      className="flex items-center bg-gray-900 hover:bg-gray-800 transition-colors text-white px-4 py-2 rounded-md">
-                      <svg viewBox="0 0 24 24" className="h-5 w-5 mr-2 fill-white" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                      </svg>
-                      <span className="font-medium">Star on GitHub</span>
-                      <span className="ml-2 bg-white text-gray-900 px-2 py-0.5 rounded-md text-xs font-bold">{stars}</span>
+
+                    <nav className="hidden items-center gap-6 md:flex">
+                        {navLinks.map((link) => (
+                            <a
+                                key={link.href}
+                                href={link.href}
+                                target="_blank"
+                                rel="noreferrer"
+                                className="font-aeonik text-[1.4rem] font-medium tracking-[0.01em] text-cl-white/90 transition-colors hover:text-cl-white"
+                            >
+                                {link.label}
+                            </a>
+                        ))}
+                    </nav>
+
+                    <a
+                        href="https://dataquest.nvg8.io/"
+                        target="_blank"
+                        rel="noreferrer"
+                        className="hidden rounded-full bg-cl-orange px-5 py-3 font-grotesk text-[1.6rem] font-black leading-none tracking-[-0.04em] text-cl-black shadow-sm transition-transform hover:-translate-y-[1px] md:inline-flex"
+                    >
+                        Launch
                     </a>
-                  </div>
-                  
-                  {/* <div className="flex items-center space-x-3">
-                      <Link href="https://discord.gg/your-discord" target="_blank" rel="noopener noreferrer" 
-                        className="text-purple-600 hover:text-purple-800 transition-colors">
-                          <FaDiscord size={24} />
-                      </Link>
-                      <Link href="https://tiktok.com/@elatoai" target="_blank" rel="noopener noreferrer"
-                        className="text-purple-600 hover:text-purple-800 transition-colors">
-                        <FaTiktok size={24} />
-                      </Link>
-                    </div> */}
-                 
                 </div>
+            </header>
 
-                <div className="flex flex-row gap-2 items-center"> 
-                  <div className="w-full py-8">
-                    <h3 className="text-center text-sm font-medium text-gray-500 mb-6">POWERED BY</h3>
-                    <div className="flex flex-wrap justify-center items-center gap-12">
-                      <a href="https://vercel.com" target="_blank" rel="noopener noreferrer" className="transition-all">
-                        <Image src="/logos/vercel.png" alt="Vercel" width={100} height={24} style={{ height: '36px', width: 'auto' }} />
-                      </a>
-                      <a href="https://deno.com" target="_blank" rel="noopener noreferrer" className="transition-all">
-                        <Image src="/logos/deno.png" alt="Deno" width={100} height={24} style={{ height: '36px', width: 'auto' }} />
-                      </a>
-                      <a href="https://supabase.com" target="_blank" rel="noopener noreferrer" className="transition-all">
-                        <Image src="/logos/supabase.png" alt="Supabase" width={100} height={24} style={{ height: '48px', width: 'auto' }} />
-                      </a>
-                      <a href="https://arduino.cc" target="_blank" rel="noopener noreferrer" className="transition-all">
-                        <Image src="/logos/arduino.png" alt="Arduino" width={100} height={24} style={{ height: '36px', width: 'auto' }} />
-                      </a>
-                      <a href="https://espressif.com" target="_blank" rel="noopener noreferrer" className="transition-all">
-                        <Image src="/logos/espressif.png" alt="Espressif ESP32" width={100} height={24} style={{ height: '36px', width: 'auto' }} />
-                      </a>
-                      <a href="https://platformio.org" target="_blank" rel="noopener noreferrer" className="transition-all">
-                        <Image src="/logos/platformio.png" alt="PlatformIO" width={100} height={24} style={{ height: '36px', width: 'auto' }} />
-                      </a>
+            <main className="mx-auto w-full max-w-[1200px] px-4 pb-24">
+                <section className="relative overflow-hidden rounded-[3.5rem] border border-cl-black/15 bg-nvg8-hero px-8 py-20 sm:px-12 md:py-28">
+                    <Image
+                        src="/images/nvg8/corner-badge.svg"
+                        alt="NVG8 badge"
+                        width={160}
+                        height={160}
+                        className="absolute right-0 top-0 h-[120px] w-[120px] md:h-[160px] md:w-[160px]"
+                        priority
+                    />
+
+                    <div className="max-w-[42rem]">
+                        <p className="text-body2 text-cl-black/70">
+                            Data Quest
+                        </p>
+                        <h1 className="text-headline1 mt-6">Navigate</h1>
+                        <p className="text-body1 mt-8 max-w-[34rem] text-cl-black/80">
+                            Navigate is building the world’s largest decentralized data platform.
+                            Earn from your data and meet your Navigator — a one-of-a-kind reflection
+                            of your digital journey.
+                        </p>
+
+                        <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+                            <a
+                                href="https://dataquest.nvg8.io/"
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex h-[5.2rem] items-center justify-center rounded-full bg-cl-orange px-8 font-grotesk text-[2rem] font-black leading-none tracking-[-0.04em] text-cl-black transition-transform hover:-translate-y-[1px]"
+                            >
+                                Sign up
+                            </a>
+                            <a
+                                href="https://docs.nvg8.io/"
+                                target="_blank"
+                                rel="noreferrer"
+                                className="inline-flex h-[5.2rem] items-center justify-center rounded-full border border-cl-black bg-cl-cream px-8 font-grotesk text-[2rem] font-black leading-none tracking-[-0.04em] text-cl-black transition-transform hover:-translate-y-[1px]"
+                            >
+                                Read docs
+                            </a>
+                        </div>
                     </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-        <YoutubeDemo caption="Elato AI ESP32-S3 Demo" />
-        {/* Products Section */}
-        <ProductsSection />
+                </section>
 
-                {/* How It Works */}
-                <section className="w-full py-12 bg-gradient-to-b from-purple-50 to-white">
-          <div className="container px-4 md:px-6">
-            <div className="text-center mb-10">
-              <h2 className="text-3xl md:text-4xl font-bold mb-6 text-gray-800">
-                Super Simple to Use
-              </h2>
-              <p className="text-lg text-gray-600 mt-2">Just 3 easy steps to epic conversations</p>
-            </div>
+                <section className="mt-16 grid gap-8 lg:grid-cols-2">
+                    <div className="rounded-[3.5rem] border border-cl-black bg-cl-black px-8 py-14 text-cl-white sm:px-12">
+                        <p className="text-body2 text-cl-white/70">Data Quest</p>
+                        <h2 className="text-headline4 mt-6">
+                            Earn from your data.
+                        </h2>
+                        <p className="text-body1 mt-6 text-cl-white/80">
+                            The more data you contribute to Navigate, the more your Navigator learns
+                            from your habits and interests — creating a one-of-a-kind reflection of
+                            your digital journey.
+                        </p>
+                    </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              <div className="bg-white rounded-xl p-6 shadow-lg border border-purple-100 transform transition-transform hover:scale-105">
-                <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mb-4">
-                  <span className="text-xl font-bold text-purple-600">1</span>
-                </div>
-                <h3 className="text-xl font-bold text-purple-900 mb-2">Attach</h3>
-                <p className="text-gray-600">Attach the Elato device to any toy or plushie</p>
-              </div>
+                    <div className="rounded-[3.5rem] border border-cl-black bg-cl-white px-8 py-14 sm:px-12">
+                        <p className="text-body2 text-cl-black/70">
+                            Navigator Archetypes
+                        </p>
+                        <h2 className="text-headline4 mt-6">
+                            Discover your Navigator.
+                        </h2>
+                        <p className="text-body1 mt-6 text-cl-black/80">
+                            Navigators track the points you earn for contributing and helping build
+                            the world’s largest decentralized data platform.
+                        </p>
+                    </div>
+                </section>
 
-              <div className="bg-white rounded-xl p-6 shadow-lg border border-purple-100 transform transition-transform hover:scale-105">
-                <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mb-4">
-                  <span className="text-xl font-bold text-purple-600">2</span>
-                </div>
-                <h3 className="text-xl font-bold text-purple-900 mb-2">Configure</h3>
-                <p className="text-gray-600">Use our <a href="/home" className="text-purple-600">web app</a> to set up your toy's personality</p>
-              </div>
+                <section className="mt-16 rounded-[3.5rem] border border-cl-black bg-cl-white px-8 py-14 sm:px-12">
+                    <div className="flex flex-col gap-10 md:flex-row md:items-end md:justify-between">
+                        <div>
+                            <p className="text-body2 text-cl-black/70">Archetypes</p>
+                            <h2 className="text-headline3 mt-6">Choose your path.</h2>
+                            <p className="text-body1 mt-6 max-w-[46rem] text-cl-black/80">
+                                Your Navigator evolves as you contribute — a living profile of how you
+                                explore the internet, what you care about, and what you can earn.
+                            </p>
+                        </div>
+                        <a
+                            href="https://dataquest.nvg8.io/"
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex h-[6rem] items-center justify-center rounded-full bg-cl-lime px-10 font-grotesk text-[2.4rem] font-black leading-none tracking-[-0.04em] text-cl-black transition-transform hover:-translate-y-[1px]"
+                        >
+                            Start quest
+                        </a>
+                    </div>
 
-              <div className="bg-white rounded-xl p-6 shadow-lg border border-purple-100 transform transition-transform hover:scale-105">
-                <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mb-4">
-                  <span className="text-xl font-bold text-purple-600">3</span>
-                </div>
-                <h3 className="text-xl font-bold text-purple-900 mb-2">Talk</h3>
-                <p className="text-gray-600">Start chatting with your toy - it's that simple!</p>
-              </div>
-            </div>
-          </div>
-        </section>
+                    <div className="mt-12 grid gap-6 md:grid-cols-2">
+                        {[
+                            {
+                                title: "Explorer",
+                                desc: "Contribute data and earn points as you uncover new quests.",
+                                color: "bg-cl-purple-100",
+                            },
+                            {
+                                title: "Builder",
+                                desc: "Help shape the platform and level up your Navigator.",
+                                color: "bg-cl-blue-300",
+                            },
+                            {
+                                title: "Connector",
+                                desc: "Join the community and share insights that matter.",
+                                color: "bg-cl-orange-300",
+                            },
+                            {
+                                title: "Guardian",
+                                desc: "Own your data while protecting your privacy and preferences.",
+                                color: "bg-cl-yellow-300",
+                            },
+                        ].map((card) => (
+                            <div
+                                key={card.title}
+                                className={`rounded-[2.6rem] border border-cl-black px-8 py-10 ${card.color}`}
+                            >
+                                <h3 className="text-headline4">{card.title}</h3>
+                                <p className="text-body1 mt-4 text-cl-black/80">
+                                    {card.desc}
+                                </p>
+                            </div>
+                        ))}
+                    </div>
+                </section>
 
+                <footer className="mt-16 overflow-hidden rounded-[3.5rem] border border-cl-black bg-cl-black text-cl-white">
+                    <div className="relative grid gap-8 p-8 sm:p-12 lg:grid-cols-[1.2fr_0.8fr]">
+                        <div>
+                            <h2 className="text-headline3">
+                                Sign up to <br /> earn from <br /> your data.
+                            </h2>
+                            <p className="text-body1 mt-8 max-w-[34rem] text-cl-white/80">
+                                Join the community of Navigators reshaping data collection and earning
+                                from their valuable data.
+                            </p>
 
-        {/* Character Showcase */}
-        <CharacterShowcase allPersonalities={adultPersonalities} />
+                            <a
+                                href="https://dataquest.nvg8.io/"
+                                target="_blank"
+                                rel="noreferrer"
+                                className="mt-10 inline-flex h-[6rem] items-center justify-center rounded-full bg-cl-orange px-10 font-grotesk text-[2.4rem] font-black leading-none tracking-[-0.04em] text-cl-black transition-transform hover:-translate-y-[1px]"
+                            >
+                                Launch Data Quest
+                            </a>
+                        </div>
 
-        {/* Create Character Showcase */}
-        <CreateCharacterShowcase />
+                        <div className="relative flex min-h-[16rem] items-end justify-center">
+                            <Image
+                                src="/images/nvg8/footer-chara-orig@lg.webp"
+                                alt="Navigator silhouette"
+                                width={640}
+                                height={640}
+                                className="absolute inset-x-0 bottom-0 mx-auto w-[80%] max-w-[22rem] opacity-80"
+                                priority
+                            />
+                            <Image
+                                src="/images/nvg8/footer-chara-cropped@lg.webp"
+                                alt="Navigator silhouette"
+                                width={640}
+                                height={640}
+                                className="relative w-[80%] max-w-[22rem]"
+                                priority
+                            />
+                        </div>
+                    </div>
 
-        {/* Pricing */}
-        <section className="w-full py-16 bg-white">
-        <div className="container px-4 md:px-6">
-		  <div className="max-w-4xl mx-auto bg-gradient-to-r from-purple-100 to-pink-50 rounded-3xl overflow-hidden shadow-lg">
-			<div className="p-8 md:p-12 text-gray-800 text-center">
-			  <h2 className="text-3xl md:text-4xl font-bold mb-12 text-black">Our Pricing</h2>
-        <PricingSection />
+                    <div className="grid gap-6 border-t border-cl-white/10 px-8 py-10 text-body2 sm:px-12 md:grid-cols-3">
+                        <div>
+                            <h3 className="font-aeonik text-[1.4rem] font-bold tracking-[0.01em]">
+                                Experience
+                            </h3>
+                            <div className="mt-4 flex flex-col gap-2">
+                                <a
+                                    href="https://dataquest.nvg8.io/"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="font-grotesk text-[1.8rem] font-black leading-none"
+                                >
+                                    Data Quest App
+                                </a>
+                                <a
+                                    href="mailto:hello@nvg8.io"
+                                    className="font-grotesk text-[1.8rem] font-black leading-none"
+                                >
+                                    Get In Touch
+                                </a>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 className="font-aeonik text-[1.4rem] font-bold tracking-[0.01em]">
+                                Explore
+                            </h3>
+                            <div className="mt-4 flex flex-col gap-2">
+                                <a
+                                    href="https://docs.nvg8.io/"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="font-grotesk text-[1.8rem] font-black leading-none"
+                                >
+                                    Visit Our Docs
+                                </a>
+                                <a
+                                    href="https://paragraph.xyz/@navigate"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="font-grotesk text-[1.8rem] font-black leading-none"
+                                >
+                                    Our Blog
+                                </a>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div className="mt-8 flex gap-4 md:mt-0 md:justify-end">
+                                <a
+                                    href="https://discord.com/invite/nvg8"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="rounded-full border border-cl-white/15 px-6 py-3 font-grotesk text-[1.8rem] font-black leading-none transition-colors hover:bg-cl-lime hover:text-cl-black"
+                                >
+                                    Discord
+                                </a>
+                                <a
+                                    href="https://x.com/navigate_ai"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="rounded-full border border-cl-white/15 px-6 py-3 font-grotesk text-[1.8rem] font-black leading-none transition-colors hover:bg-cl-lime hover:text-cl-black"
+                                >
+                                    X
+                                </a>
+                                <a
+                                    href="https://warpcast.com/navigate"
+                                    target="_blank"
+                                    rel="noreferrer"
+                                    className="rounded-full border border-cl-white/15 px-6 py-3 font-grotesk text-[1.8rem] font-black leading-none transition-colors hover:bg-cl-lime hover:text-cl-black"
+                                >
+                                    Farcaster
+                                </a>
+                            </div>
+                            <p className="mt-6 text-right text-cl-white/50">© Navigate 2024</p>
+                        </div>
+                    </div>
+                </footer>
+            </main>
         </div>
-        </div>
-        </div>
-        </section>
-        {/* FAQ */}
-        {/* <section className="w-full py-16 bg-purple-50">
-        <FAQ className="bg-purple-50" titleClassName="text-purple-900" />
-        </section> */}
-        
-
-        {/* CTA */}
-        {/* <section className="w-full py-20 bg-gradient-to-r from-purple-600 to-pink-500 text-white">
-          <div className="container px-4 md:px-6 text-center">
-            <h2 className="text-3xl md:text-5xl font-bold mb-6">Ready to Bring Your Toys to Life?</h2>
-            <p className="text-xl mb-8 max-w-2xl mx-auto">
-              Order your Elato device today and watch the magic happen!
-            </p>
-            <Button size="lg" className="bg-white text-purple-600 hover:bg-purple-50 text-lg h-14 px-8">
-              <Link href={"/products"}>Get Elato for ${DEVICE_COST}</Link>
-            </Button>
-            <p className="mt-4 text-purple-100">First month subscription FREE, then just ${SUBSCRIPTION_COST}/month <span className="text-xs">(or use your own OpenAI API key)</span></p>
-          </div>
-        </section> */}
-      </main>
-    </div>
-  )
+    );
 }
-

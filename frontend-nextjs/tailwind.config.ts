@@ -80,6 +80,23 @@ const config = {
                     DEFAULT: "hsl(var(--card))",
                     foreground: "hsl(var(--card-foreground))",
                 },
+
+                cl: {
+                    black: "rgb(var(--cl-black-rgb) / <alpha-value>)",
+                    cream: "rgb(var(--cl-cream-rgb) / <alpha-value>)",
+                    white: "rgb(var(--cl-white-rgb) / <alpha-value>)",
+                    orange: "rgb(var(--cl-orange-rgb) / <alpha-value>)",
+                    purple: "rgb(var(--cl-purple-rgb) / <alpha-value>)",
+                    lime: "rgb(var(--cl-lime-rgb) / <alpha-value>)",
+                    yellow: "rgb(var(--cl-yellow-rgb) / <alpha-value>)",
+                    green: "rgb(var(--cl-green-rgb) / <alpha-value>)",
+                    blue: "rgb(var(--cl-blue-rgb) / <alpha-value>)",
+                    "yellow-300": "rgb(var(--cl-yellow-300-rgb) / <alpha-value>)",
+                    "orange-300": "rgb(var(--cl-orange-300-rgb) / <alpha-value>)",
+                    "blue-300": "rgb(var(--cl-blue-300-rgb) / <alpha-value>)",
+                    "purple-300": "rgb(var(--cl-purple-300-rgb) / <alpha-value>)",
+                    "purple-100": "rgb(var(--cl-purple-100-rgb) / <alpha-value>)",
+                },
             },
             borderRadius: {
                 lg: "var(--radius)",
@@ -105,6 +122,10 @@ const config = {
                 },
             },
             fontFamily: {
+                aeonik: ["var(--font-aeonik)", ...fontFamily.sans],
+                grotesk: ["var(--font-grotesk)", ...fontFamily.sans],
+                mono: ["var(--font-mono)", ...fontFamily.mono],
+
                 inter: ["var(--font-inter)"],
                 "inter-tight": ["var(--font-inter-tight)", "sans-serif"],
                 baloo2: ["var(--font-baloo2)"],
