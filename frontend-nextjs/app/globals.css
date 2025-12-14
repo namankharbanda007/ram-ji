@@ -4,58 +4,192 @@
 
 @layer base {
     :root {
-        --background: 0 0% 100%;
-        --foreground: 224 71.4% 4.1%;
-        --card: 0 0% 100%;
-        --card-foreground: 224 71.4% 4.1%;
-        --popover: 0 0% 100%;
-        --popover-foreground: 224 71.4% 4.1%;
-        --primary: 220.9 39.3% 11%;
-        --primary-foreground: 210 20% 98%;
-        --secondary: 220 14.3% 95.9%;
-        --secondary-foreground: 220.9 39.3% 11%;
-        --muted: 220 14.3% 95.9%;
-        --muted-foreground: 220 8.9% 46.1%;
-        --accent: 220 14.3% 95.9%;
-        --accent-foreground: 220.9 39.3% 11%;
+        --cl-black: #141414;
+        --cl-black-rgb: 20 20 20;
+
+        --cl-cream: #fdf9f0;
+        --cl-cream-rgb: 253 249 240;
+
+        --cl-white: var(--cl-cream);
+        --cl-white-rgb: var(--cl-cream-rgb);
+
+        --cl-orange: #ff6d38;
+        --cl-orange-rgb: 255 109 56;
+
+        --cl-purple: #7a78ff;
+        --cl-purple-rgb: 122 120 255;
+
+        --cl-lime: #c7ff69;
+        --cl-lime-rgb: 199 255 105;
+
+        --cl-yellow: #ffc412;
+        --cl-yellow-rgb: 255 196 18;
+
+        --cl-green: #00a652;
+        --cl-green-rgb: 0 166 82;
+
+        --cl-blue: #478bff;
+        --cl-blue-rgb: 71 139 255;
+
+        --cl-yellow-300: #ffeeba;
+        --cl-yellow-300-rgb: 255 238 186;
+
+        --cl-orange-300: #ffcdba;
+        --cl-orange-300-rgb: 255 205 186;
+
+        --cl-blue-300: #b9ddfd;
+        --cl-blue-300-rgb: 185 221 253;
+
+        --cl-purple-300: #ccccff;
+        --cl-purple-300-rgb: 204 204 255;
+
+        --cl-purple-100: #e7ebff;
+        --cl-purple-100-rgb: 231 235 255;
+
+        --background: 42 77% 97%;
+        --foreground: 0 0% 8%;
+        --card: 42 77% 97%;
+        --card-foreground: 0 0% 8%;
+        --popover: 42 77% 97%;
+        --popover-foreground: 0 0% 8%;
+        --primary: 16 100% 61%;
+        --primary-foreground: 42 77% 97%;
+        --secondary: 240 100% 73%;
+        --secondary-foreground: 0 0% 8%;
+        --muted: 42 25% 92%;
+        --muted-foreground: 0 0% 35%;
+        --accent: 82 100% 71%;
+        --accent-foreground: 0 0% 8%;
         --destructive: 0 84.2% 60.2%;
-        --destructive-foreground: 210 20% 98%;
-        --border: 220 13% 91%;
-        --input: 220 13% 91%;
-        --ring: 224 71.4% 4.1%;
+        --destructive-foreground: 42 77% 97%;
+        --border: 0 0% 12%;
+        --input: 0 0% 12%;
+        --ring: 0 0% 8%;
         --radius: 0.5rem;
-        --chart-1: 12 76% 61%;
-        --chart-2: 173 58% 39%;
-        --chart-3: 197 37% 24%;
-        --chart-4: 43 74% 66%;
-        --chart-5: 27 87% 67%;
+
+        --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+            "Liberation Mono", "Courier New", monospace;
+
+        --chart-1: 16 100% 61%;
+        --chart-2: 240 100% 73%;
+        --chart-3: 82 100% 71%;
+        --chart-4: 45 100% 54%;
+        --chart-5: 206 100% 64%;
     }
 
     .dark {
-        --background: 224 71.4% 4.1%;
-        --foreground: 210 20% 98%;
-        --card: 224 71.4% 4.1%;
-        --card-foreground: 210 20% 98%;
-        --popover: 224 71.4% 4.1%;
-        --popover-foreground: 210 20% 98%;
-        --primary: 210 20% 98%;
-        --primary-foreground: 220.9 39.3% 11%;
-        --secondary: 215 27.9% 16.9%;
-        --secondary-foreground: 210 20% 98%;
-        --muted: 215 27.9% 16.9%;
-        --muted-foreground: 217.9 10.6% 64.9%;
-        --accent: 215 27.9% 16.9%;
-        --accent-foreground: 210 20% 98%;
+        --background: 0 0% 8%;
+        --foreground: 42 77% 97%;
+        --card: 0 0% 8%;
+        --card-foreground: 42 77% 97%;
+        --popover: 0 0% 8%;
+        --popover-foreground: 42 77% 97%;
+        --primary: 42 77% 97%;
+        --primary-foreground: 0 0% 8%;
+        --secondary: 240 100% 73%;
+        --secondary-foreground: 0 0% 8%;
+        --muted: 0 0% 14%;
+        --muted-foreground: 42 5% 75%;
+        --accent: 82 100% 71%;
+        --accent-foreground: 0 0% 8%;
         --destructive: 0 62.8% 30.6%;
-        --destructive-foreground: 210 20% 98%;
-        --border: 215 27.9% 16.9%;
-        --input: 215 27.9% 16.9%;
-        --ring: 216 12.2% 83.9%;
-        --chart-1: 220 70% 50%;
-        --chart-2: 160 60% 45%;
-        --chart-3: 30 80% 55%;
-        --chart-4: 280 65% 60%;
-        --chart-5: 340 75% 55%;
+        --destructive-foreground: 42 77% 97%;
+        --border: 0 0% 20%;
+        --input: 0 0% 20%;
+        --ring: 42 77% 97%;
+    }
+
+    html {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: geometricPrecision;
+    }
+
+    * {
+        @apply border-border;
+    }
+
+    body {
+        @apply bg-cl-cream text-cl-black font-aeonik;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+        @apply font-grotesk;
+        letter-spacing: -0.04em;
+        line-height: 0.9;
+    }
+
+    .bg-nav-bar {
+        @apply backdrop-blur;
+    }
+
+    .light .bg-nav-bar {
+        @apply bg-cl-cream bg-opacity-70;
+    }
+
+    .dark .bg-nav-bar {
+        @apply bg-cl-black bg-opacity-70;
+    }
+}
+
+@layer components {
+    .text-headline1 {
+        @apply font-grotesk font-black;
+        font-size: clamp(3.75rem, 10vw, 8.125rem);
+        letter-spacing: -0.04em;
+        line-height: 0.8;
+    }
+
+    .text-headline2 {
+        @apply font-grotesk font-black;
+        font-size: clamp(3.25rem, 8vw, 7.5rem);
+        letter-spacing: -0.04em;
+        line-height: 0.9;
+    }
+
+    .text-headline3 {
+        @apply font-grotesk font-black;
+        font-size: clamp(2.75rem, 6.5vw, 5.75rem);
+        letter-spacing: -0.04em;
+        line-height: 0.9;
+    }
+
+    .text-headline4 {
+        @apply font-grotesk font-extrabold;
+        font-size: clamp(1.375rem, 2.6vw, 2.25rem);
+        letter-spacing: -0.03em;
+        line-height: 1.1;
+    }
+
+    .text-subhead1 {
+        @apply font-grotesk font-extrabold;
+        font-size: 1rem;
+        letter-spacing: -0.04em;
+        line-height: 1;
+    }
+
+    .text-body1 {
+        @apply font-aeonik font-medium;
+        font-size: 1rem;
+        letter-spacing: 0.01em;
+        line-height: 1.2;
+    }
+
+    .text-body2 {
+        @apply font-aeonik font-medium;
+        font-size: 0.875rem;
+        letter-spacing: 0.01em;
+        line-height: 1.2;
+    }
+
+    .text-caption1 {
+        @apply font-aeonik font-medium;
+        font-size: 0.75rem;
+        letter-spacing: 0.01em;
+        line-height: 1.2;
     }
 }
 
@@ -68,33 +202,70 @@
     .scrollbar-hide::-webkit-scrollbar {
         display: none; /* Chrome, Safari and Opera */
     }
-}
 
-@layer base {
-    * {
-        @apply border-border;
-    }
-    body {
-        @apply bg-background text-foreground;
+    .bg-nvg8-grid {
+        background-image: url("/images/nvg8/grid.svg");
+        background-position: center;
+        background-repeat: repeat;
+        background-size: 120px 120px;
     }
 
-    .bg-nav-bar {
-        @apply backdrop-blur;
+    .bg-nvg8-noise {
+        background-image: url("/images/nvg8/noise.svg");
+        background-position: center;
+        background-repeat: repeat;
+        background-size: 240px 240px;
     }
 
-    .light .bg-nav-bar {
-        @apply bg-gray-50 bg-opacity-70;
+    .bg-nvg8-hero {
+        background-image:
+            radial-gradient(
+                60% 60% at 55% 10%,
+                var(--cl-purple-300) 0%,
+                transparent 60%
+            ),
+            radial-gradient(
+                50% 50% at 85% 35%,
+                var(--cl-orange-300) 0%,
+                transparent 60%
+            ),
+            radial-gradient(
+                55% 55% at 20% 65%,
+                var(--cl-blue-300) 0%,
+                transparent 60%
+            );
     }
 
-    .dark .bg-nav-bar {
-        @apply bg-black bg-opacity-70;
+    .bg-nvg8-surface {
+        background-color: var(--cl-cream);
+        background-image:
+            radial-gradient(
+                60% 60% at 55% 10%,
+                var(--cl-purple-300) 0%,
+                transparent 60%
+            ),
+            radial-gradient(
+                50% 50% at 85% 35%,
+                var(--cl-orange-300) 0%,
+                transparent 60%
+            ),
+            radial-gradient(
+                55% 55% at 20% 65%,
+                var(--cl-blue-300) 0%,
+                transparent 60%
+            ),
+            url("/images/nvg8/noise.svg"),
+            url("/images/nvg8/grid.svg");
+        background-position: center;
+        background-repeat: repeat;
+        background-size: cover, cover, cover, 240px 240px, 120px 120px;
     }
 }
 
 .text-stroke-black {
     -webkit-text-stroke-color: black;
-  }
-  
-  .text-stroke-2 {
+}
+
+.text-stroke-2 {
     -webkit-text-stroke-width: 1px;
-  }
+}

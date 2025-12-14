@@ -19,7 +19,7 @@ export default async function LandingPage() {
   const allPersonalities = await getAllPersonalities(supabase);
   const adultPersonalities = allPersonalities.filter((personality) => !personality.is_story && !personality.is_child_voice);
   return (
-    <div className="flex min-h-screen flex-col bg-[#FCFAFF]">
+    <div className="flex min-h-screen flex-col bg-transparent">
       <main className="flex-1">
         {/* Hero Section */}
         <section className="w-full py-12 md:py-20">
@@ -175,9 +175,9 @@ export default async function LandingPage() {
         {/* Pricing */}
         <section className="w-full py-16 bg-white">
         <div className="container px-4 md:px-6">
-		  <div className="max-w-4xl mx-auto bg-gradient-to-r from-purple-100 to-pink-50 rounded-3xl overflow-hidden shadow-lg">
-			<div className="p-8 md:p-12 text-gray-800 text-center">
-			  <h2 className="text-3xl md:text-4xl font-bold mb-12 text-black">Our Pricing</h2>
+          <div className="max-w-4xl mx-auto bg-gradient-to-r from-purple-100 to-pink-50 rounded-3xl overflow-hidden shadow-lg">
+            <div className="p-8 md:p-12 text-gray-800 text-center">
+              <h2 className="text-3xl md:text-4xl font-bold mb-12 text-black">Our Pricing</h2>
         <PricingSection />
         </div>
         </div>
